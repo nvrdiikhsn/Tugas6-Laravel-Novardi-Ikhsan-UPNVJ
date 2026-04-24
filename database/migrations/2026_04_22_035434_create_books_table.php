@@ -18,10 +18,8 @@ return new class extends Migration
             $table->integer('price');
             $table->integer('stock');
             $table->string('cover_photo');
-
-            // relasi
-            $table->foreignId('genre_id')->constrained('genres');
-            $table->foreignId('author_id')->constrained('authors');
+            $table->unsignedBigInteger('genre_id');
+            $table->unsignedBigInteger('author_id');
             $table->timestamps();
         });
     }

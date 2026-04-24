@@ -50,7 +50,7 @@ class BookSeeder extends Seeder
             'stock' => 10,
             'cover_photo' => 'laskar_pelangi.jpg',
             'genre_id' => 1,
-            'author_id' => 5 // sudah diperbaiki
+            'author_id' => 5 
         ]);
 
         Book::create([
