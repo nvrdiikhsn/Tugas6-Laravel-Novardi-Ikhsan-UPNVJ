@@ -52,5 +52,77 @@ class AuthorController extends Controller
             'data' => $author
         ], 201);
     }
+
+    public function show(string $id) {
+    $author = Author::find($id);
+
+    if (!$author) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Resource Not Found',
+        ], 404);
+    }
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Get Detail Resource',
+        'data' => $author
+        ], 200);
+    }
+
+    public function update(string $id, Request $request) {
+    // 1. Cari data
+    $author = Author::find($id);
+
+    if (!$author) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Resource Not Found',
+        ], 404);
+    }
+
+    // 2. Validasi
+    $validator = Validator::make($request->all(), [
+        'name' => 'required|string|max:100',
+        'bio' => 'required|string'
+    ]);
+
+    if ($validator->fails()) {
+        return response()->json([
+            'success' => false,
+            'message' => $validator->errors()
+        ], 422);
+    }
+
+    // 3. Update data
+    $author->update([
+        'name' => $request->name,
+        'bio' => $request->bio,
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Resource Updated Successfully!',
+        'data' => $author
+    ], 200);
+}
+
+    public function destroy(string $id) {
+    $author = Author::find($id);
+
+    if (!$author) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Resource Not Found',
+        ], 404);
+    }
+
+    $author->delete();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Delete Resource Successfully'
+    ], 200);
+}
     
 }
